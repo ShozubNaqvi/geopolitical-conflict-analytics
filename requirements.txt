@@ -1,0 +1,46 @@
+# =============================================================
+# Geopolitical Conflict Analytics Platform — requirements
+# Python 3.9+ (tested on 3.10 / 3.11)
+# Install:  pip install -r requirements.txt
+# =============================================================
+
+# --- Core data stack ---
+numpy>=1.24,<2.1
+pandas>=2.0,<2.3
+python-dateutil>=2.8
+
+# --- Machine learning ---
+scikit-learn>=1.3,<1.6
+scipy>=1.10
+
+# --- Graph analytics ---
+networkx>=3.1
+
+# --- Visualization ---
+plotly>=5.18
+matplotlib>=3.7          # used by some sklearn helpers / fallback rendering
+
+# --- Geospatial (optional but recommended for map rendering) ---
+folium>=0.15
+
+# --- Streamlit dashboard ---
+streamlit>=1.30
+altair>=5.0              # streamlit internal dep, pinned to avoid v4 conflicts
+
+# --- HTTP for live API integration (ACLED / GDELT) ---
+requests>=2.31
+
+# --- Notebook execution ---
+jupyter>=1.0
+ipykernel>=6.25
+ipython>=8.10
+
+# =============================================================
+# OPTIONAL — uncomment if you want the upgraded NLP path.
+# The codebase auto-detects these and falls back to TF-IDF
+# + lexical rules when they are not installed (FAST_MODE).
+# =============================================================
+# transformers>=4.40
+# torch>=2.2
+# xgboost>=2.0
+# pyngrok>=7.0           # only needed if you tunnel via ngrok instead of cloudflared

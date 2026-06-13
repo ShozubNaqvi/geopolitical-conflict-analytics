@@ -1,0 +1,41 @@
+conflict-analytics-project/
+│
+├── notebook.ipynb              ← Main end-to-end analysis notebook
+├── streamlit_app.py            ← Interactive multi-page dashboard
+├── data_generator.py           ← Builds the 5 synthetic CSVs
+│
+├── modules/                    ← Core library (importable Python package)
+│   ├── __init__.py
+│   ├── ingestion.py            ← Data loaders (live ACLED/GDELT + local fallback)
+│   ├── nlp_module.py           ← Tone classification, divergence, NER
+│   ├── ml_models.py            ← Trained classifiers (LogReg / SVM / NB / RF)
+│   ├── forecasting.py          ← Anomaly detection + Gradient Boosting regressor
+│   ├── geospatial.py           ← DBSCAN haversine hotspot clustering
+│   ├── graph_intel.py          ← NetworkX actor graph + centrality
+│   ├── economic.py             ← Brent × Hormuz fusion + lag correlation
+│   ├── scoring.py              ← CPAI composite index
+│   └── ethics.py               ← Neutrality linter + data-lineage notes
+│
+├── data/
+│   ├── raw/                    ← Synthetic CSVs (auto-generated)
+│   │   ├── acled_sample.csv
+│   │   ├── news_sample.csv
+│   │   ├── oil_prices.csv
+│   │   ├── shipping_risk.csv
+│   │   └── actor_relations.csv
+│   ├── processed/              ← Cached intermediate artifacts
+│   └── README.md               ← Dataset description + synthetic-data disclaimer
+│
+├── outputs/                    ← Generated figures, model dumps, evaluation reports
+│
+├── images/                     ← Screenshots embedded in README
+│   ├── dashboard_overview.png
+│   ├── model_metrics.png
+│   ├── hotspot_map.png
+│   ├── actor_network.png
+│   └── architecture.png
+│
+├── requirements.txt            ← Python dependencies
+├── .gitignore                  ← Excludes .venv/, __pycache__/, outputs/, .ipynb_checkpoints/
+├── LICENSE                     ← MIT
+└── README.md                   ← Project landing page
